@@ -289,39 +289,9 @@ _KO_COMMANDS: dict[str, tuple[str, ...]] = {
         "위로 많이 올려",
         "많이 올려",
     ),
-    "scroll_top": (
-        "맨 위로",
-        "맨 위",
-        "페이지 맨 위로",
-        "페이지 맨 위",
-        "스크롤 맨 위로",
-        "스크롤 맨 위",
-        "스크롤 맨 위로 올려",
-        "스크롤 맨 위로 올리",
-        "맨 위로 스크롤",
-        "맨 위로 올려",
-        "맨 위로 올리",
-        "맨 위로 가",
-        "제일 위로",
-        "제일 위",
-    ),
-    "scroll_bottom": (
-        "맨 아래로",
-        "맨 아래",
-        "페이지 맨 아래로",
-        "페이지 맨 아래",
-        "페이지 맨 아래로 내려",
-        "스크롤 맨 아래로",
-        "스크롤 맨 아래",
-        "스크롤 맨 아래로 내려",
-        "스크롤 맨 아래로 내리",
-        "맨 아래로 스크롤",
-        "맨 아래로 내려",
-        "맨 아래로 내리",
-        "맨 아래로 가",
-        "제일 아래로",
-        "제일 아래",
-    ),
+    # Phrases like 맨 위로 / 맨 아래로 (go to the top or bottom of the page) are
+    # deliberately absent: a scroll command cannot yet stop at the actual page
+    # boundary, so they go to the planner until it can.
     "page_down": (
         "페이지 아래로",
         "페이지 아래",
@@ -501,8 +471,12 @@ def _ko_key(text: str) -> str:
     for i, word in enumerate(words):
         if word == "제발":
             continue
-        if word == "좀" and not (i + 1 < len(words) and words[i + 1] == "더"):
-            continue
+        if word == "좀":
+            # 좀 더 (a little more) keeps its 좀, also when the polite tail is
+            # attached to 더 (스크롤 좀 더해줘): strip the tail off the next word.
+            nxt = _KO_TAIL.sub("", words[i + 1]) if i + 1 < len(words) else ""
+            if nxt != "더":
+                continue
         kept.append(word)
     key = "".join(kept)
     for particle in _KO_PARTICLES:
@@ -576,9 +550,6 @@ def _match_korean(
         return Intent("scroll", dy=8 * NOTCH_PX)
     if tag == "scroll_up_lot":
         return Intent("scroll", dy=-8 * NOTCH_PX)
-    if tag in {"scroll_top", "scroll_bottom"}:
-        # The largest page scroll the grammar allows (MAX_PAGES), top or bottom.
-        return Intent("scroll", pages=-float(MAX_PAGES) if tag == "scroll_top" else float(MAX_PAGES))
     if tag == "page_down":
         return Intent("scroll", pages=1.0)
     if tag == "page_up":

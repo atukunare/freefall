@@ -121,14 +121,6 @@ def test_korean_shortcut_phrases_map_to_one_chord_per_platform(text, name):
         ("좀 더 올려줘", "scroll", dict(dy=-120)),
         ("스크롤 많이 내려줘", "scroll", dict(dy=960)),
         ("많이 올려줘", "scroll", dict(dy=-960)),
-        ("맨 위로", "scroll", dict(pages=-10.0)),
-        ("맨 위로 올려줘", "scroll", dict(pages=-10.0)),
-        ("스크롤 맨 위로", "scroll", dict(pages=-10.0)),
-        ("페이지 맨 위로", "scroll", dict(pages=-10.0)),
-        ("맨 아래로", "scroll", dict(pages=10.0)),
-        ("맨 아래로 내려주세요", "scroll", dict(pages=10.0)),
-        ("스크롤 맨 아래로", "scroll", dict(pages=10.0)),
-        ("페이지 맨 아래로", "scroll", dict(pages=10.0)),
         ("페이지 아래로", "scroll", dict(pages=1.0)),
         ("한 페이지 내려줘", "scroll", dict(pages=1.0)),
         ("페이지 다운", "scroll", dict(pages=1.0)),
@@ -279,10 +271,91 @@ def test_korean_repeat_and_a_little_more_only_within_15_s_of_a_scroll():
     assert up is not None and up.kind == "repeat" and instant.plan(up, 1280, 800) == ["scroll 640 400 0 -680"]
 
 
+@pytest.mark.parametrize(
+    "text, step",
+    [
+        # Both spellings are the same request: after a 360 px scroll each one
+        # moves half of it, 180 px, spaced or attached to the polite ending.
+        ("스크롤 좀 더 해줘", 180),
+        ("스크롤 좀 더해줘", 180),
+        ("스크롤 좀 더 해 주세요", 180),
+        ("스크롤 좀 더해 주세요", 180),
+        ("스크롤 좀 더 해줘요", 180),
+        ("스크롤 좀 더해줘요", 180),
+        ("스크롤 좀더 해줘", 180),
+        ("스크롤 좀 더", 180),
+        # Alongside them, a full repeat moves the whole 360 px again.
+        ("다시", 360),
+        ("한 번 더", 360),
+        ("스크롤 더", 360),
+    ],
+)
+def test_korean_little_more_spellings_match_a_full_repeat_after_a_360_px_scroll(text, step):
+    last = (100.0, 0, 360)
+    m = instant.match(text, last_scroll=last, now=101)
+    assert m is not None and m.kind == "repeat", text
+    assert instant.plan(m, 200, 100) == [f"scroll 100 50 0 {step}"], text
+    # A repeat needs a recent scroll; without one, none of these match.
+    assert instant.match(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "맨 위로",
+        "맨 위",
+        "맨 위로 올려줘",
+        "맨 위로 가줘",
+        "페이지 맨 위로",
+        "스크롤 맨 위로",
+        "스크롤 맨 위로 올려주세요",
+        "맨 위로 스크롤",
+        "제일 위로",
+        "맨 아래로",
+        "맨 아래",
+        "맨 아래로 내려주세요",
+        "페이지 맨 아래로",
+        "스크롤 맨 아래로",
+        "스크롤 맨 아래로 내려줘",
+        "맨 아래로 스크롤",
+        "제일 아래로",
+    ],
+)
+def test_korean_top_and_bottom_are_left_to_the_planner(text):
+    # A scroll command cannot yet stop at the actual page boundary, so these
+    # stay off the instant path and go to the planner.
+    assert instant.match(text, platform="macos", app="Safari") is None, text
+    assert instant.match(text, platform="macos", app="Safari", last_scroll=(100.0, 0, 360), now=101) is None, text
+
+
+@pytest.mark.parametrize("text", ["맨 위로", "맨 아래로"])
+def test_korean_top_and_bottom_go_to_the_planner_over_the_wire(monkeypatch, text):
+    as_brain_host(monkeypatch, "macos")
+    NoNetwork(monkeypatch)
+    models, planned = [], []
+    monkeypatch.setattr(instant, "plan", lambda *a, **k: planned.append(a) or [])
+
+    def to_the_model(*args, **kwargs):
+        models.append(args[:1])
+        raise ValueError("test: the phrase reached the planner")
+
+    monkeypatch.setattr("freefall.server.session.get_provider", to_the_model)
+    # The session's planner spec (openai:) must pass the missing-key check to
+    # reach the stand-in above; nothing is sent.
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    async def run():
+        async with client("background") as (ws, s):
+            await send(ws, "input.text.append", text=text)
+            await until(ws, "error")
+            assert models and not s.acted
+
+    asyncio.run(run())
+    assert models and planned == []
+
+
 def test_korean_plan_lines_parse_and_use_the_pointer():
     assert instant.plan(instant.match("스크롤 아래로", platform="macos"), 640, 400) == ["scroll 320 200 0 360"]
-    assert instant.plan(instant.match("맨 위로"), 640, 400) == ["scroll 320 200 0 -3400"]
-    assert instant.plan(instant.match("맨 아래로"), 640, 400) == ["scroll 320 200 0 3400"]
     assert instant.plan(instant.match("한 페이지 내려줘"), 640, 400) == ["scroll 320 200 0 340"]
     assert instant.plan(instant.match("반 페이지 위로"), 640, 400) == ["scroll 320 200 0 -170"]
     assert instant.plan(instant.match("클릭"), 640, 400, (10, 20)) == ["click 10 20"]
