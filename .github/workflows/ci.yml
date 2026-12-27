@@ -65,10 +65,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: macos, os: macos-latest }
-          - { name: ubuntu, os: ubuntu-latest }
-          - { name: windows, os: windows-latest }
+        # The atukunare/freefall fork gets no macOS runners: it drops the
+        # macOS leg; every other repository runs all three.
+        include: ${{ fromJSON(github.repository == 'atukunare/freefall' && '[{"name":"ubuntu","os":"ubuntu-latest"},{"name":"windows","os":"windows-latest"}]' || '[{"name":"macos","os":"macos-latest"},{"name":"ubuntu","os":"ubuntu-latest"},{"name":"windows","os":"windows-latest"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -94,10 +93,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: macos, os: macos-latest }
-          - { name: ubuntu, os: ubuntu-latest }
-          - { name: windows, os: windows-latest }
+        # The atukunare/freefall fork gets no macOS runners: it drops the
+        # macOS leg; every other repository runs all three.
+        include: ${{ fromJSON(github.repository == 'atukunare/freefall' && '[{"name":"ubuntu","os":"ubuntu-latest"},{"name":"windows","os":"windows-latest"}]' || '[{"name":"macos","os":"macos-latest"},{"name":"ubuntu","os":"ubuntu-latest"},{"name":"windows","os":"windows-latest"}]') }}
     defaults:
       run:
         shell: bash
@@ -190,6 +188,7 @@ jobs:
 
   swift:
     name: swift
+    if: github.repository != 'atukunare/freefall'
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -207,6 +206,7 @@ jobs:
   # it writes the app's settings, so `make ci` never runs it on a dev machine.
   install:
     name: install
+    if: github.repository != 'atukunare/freefall'
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -283,7 +283,8 @@ jobs:
     name: dependency-review
     # The dependency review API answers 403 on a private repo without GitHub Code Security,
     # so the dev repo skips it; the public repo still runs it on every pull request.
-    if: github.event_name == 'pull_request' && !github.event.repository.private
+    # The atukunare/freefall fork has no dependency graph (403) and skips it too.
+    if: github.event_name == 'pull_request' && !github.event.repository.private && github.repository != 'atukunare/freefall'
     runs-on: ${{ fromJSON((github.event.repository.private && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.LINUX_RUNNER) || '"ubuntu-latest"') }}
     timeout-minutes: 10
     steps:
