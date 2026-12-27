@@ -174,7 +174,9 @@ private func signInState(after: ChatGPTPlan.SignIn) -> (AppState, () -> [CodexLa
             DispatchQueue.main.async { cont.resume(returning: (seen, code)) }
         })
     }
-    #expect(Date().timeIntervalSince(started) < 5)
+    // The stub's child sleeps 10 s; finishing well before that proves the last read did not
+    // wait for it. Busy macOS CI runners need a few seconds of slack (5.8 s seen).
+    #expect(Date().timeIntervalSince(started) < 8)
     #expect(result.0?.absoluteString == "https://auth.openai.com/oauth/authorize?state=kept")
     #expect(result.1 == 0)
 }
