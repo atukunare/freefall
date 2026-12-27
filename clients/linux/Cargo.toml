@@ -3,7 +3,8 @@ name = "freefall-linux"
 description = "Freefall client for Linux (X11 and Wayland)"
 version.workspace = true
 edition.workspace = true
-rust-version.workspace = true
+# zbus 6 needs Rust 1.89; the other crates keep the workspace minimum.
+rust-version = "1.89"
 license.workspace = true
 publish.workspace = true
 
@@ -27,7 +28,12 @@ jpeg-encoder = "=0.6.1"
 # X11 (window list, root and Composite capture, Damage, XTest, XInput2), pure Rust.
 x11rb = { version = "=0.13.2", default-features = false, features = ["composite", "damage", "randr", "xinput", "xtest"] }
 # AT-SPI and the xdg-desktop-portal over D-Bus, pure Rust, blocking API.
-zbus = { version = "=5.13.2", default-features = false, features = ["blocking-api", "async-io"] }
+# zbus 6 is async only: every call runs in zbus::block_on, on the multi-thread
+# Tokio runtime zbus keeps (tokio-multithread), so a connection keeps reading
+# while the caller waits elsewhere, as zbus 5's blocking API did.
+zbus = { version = "=6.9.0", default-features = false, features = ["proxy", "tokio-multithread"] }
+# The next signal of a zbus SignalStream (Stream::poll_next).
+futures-core = { version = "=0.3.34", default-features = false }
 pipewire = { version = "=0.9.2", optional = true }
 serde.workspace = true
 
