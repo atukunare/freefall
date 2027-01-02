@@ -86,10 +86,11 @@ extension OnboardingView {
     /// Who receives data with this provider, from the same rule as the
     /// disclosure (Live off, as it is during setup).
     func dataLine(_ provider: String) -> String {
-        let model = provider == state.provider ? state.model : ModelChoice.preselectedModel(provider: provider)
+        let model = state.modelForProvider(provider)
         let r = Disclosure.recipients(provider: provider, model: model, liveProvider: nil,
                                       openAIKey: state.keyIsSaved("OPENAI_API_KEY"),
-                                      localBaseURL: state.localBaseURL, voiceLocal: state.voiceStaysLocal)
+                                      localBaseURL: state.localBaseURL, voiceLocal: state.voiceStaysLocal,
+                                      brainURL: state.brainAddress)
         return r.isEmpty ? L10n.string("Data stays on this Mac")
             : L10n.format("Data goes to %@", Disclosure.list(r))
     }
@@ -352,6 +353,13 @@ extension OnboardingView {
                 Label(L10n.string("Could not save to Keychain. Try again."), systemImage: "exclamationmark.triangle.fill")
                     .font(.callout).foregroundStyle(OB.ink)
             }
+            if chosen.vendor == "anthropic" {
+                Text(L10n.string("Opening an app runs locally. Model tasks need a separate Anthropic API key, even with a Claude subscription."))
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+                if let url = URL(string: "https://\(chosen.keyHint)") {
+                    Link(L10n.string("Get an Anthropic API key"), destination: url)
+                }
+            }
             Text(L10n.format("Get one at %1$@. Kept as %2$@ in your login Keychain.", chosen.keyHint, account))
                 .font(.callout).foregroundStyle(OB.ink2)
         }
@@ -364,7 +372,7 @@ extension OnboardingView {
                 if isStatic {
                     OBFieldLook(text: state.model, mono: true).frame(width: 220)
                 } else {
-                    TextField("Model", text: $state.model).font(.system(.body, design: .monospaced))
+                    TextField(ModelChoice.preselectedModel(provider: state.provider), text: $state.model).font(.system(.body, design: .monospaced))
                         .textFieldStyle(.roundedBorder).frame(width: 220)
                         .onSubmit { state.applyBrainSettings() }  // as in Settings: a running brain picks it up
                 }

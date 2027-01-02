@@ -166,6 +166,12 @@ final class UpdateController: NSObject {
 
     func askToDownload(_ o: UpdateCheck.Offer) {
         state.updateNote = nil
+        // Say so before the user agrees to a download that could never install.
+        if let problem = UpdateInstall.locationProblem(runningApp: appURL) {
+            phase = .idle
+            return fail(L10n.format("Freefall %1$@ is available, but this copy cannot update itself. %2$@", o.version, problem.message),
+                        releases: o.releasesURL)
+        }
         let a = alert(L10n.format("%1$@ is available (you have %2$@). Download?", o.version, o.current),
                       L10n.format("%1$@ from GitHub. %2$@",
                                   ByteCountFormatter.string(fromByteCount: o.asset.size, countStyle: .file),
@@ -179,6 +185,10 @@ final class UpdateController: NSObject {
     }
 
     func download(_ o: UpdateCheck.Offer) {
+        if let problem = UpdateInstall.locationProblem(runningApp: appURL) {
+            phase = .idle
+            return fail(problem.message, releases: o.releasesURL)
+        }
         guard let r = runner() else { return fail(BrainLaunch.notInstalledMessage, releases: nil) }
         phase = .downloading(o, percent: 0)
         let dir = installer.updatesDir.path, current = self.current, app = appURL, installer = self.installer
@@ -231,9 +241,11 @@ final class UpdateController: NSObject {
     }
 
     func install(_ s: UpdateInstaller.Staged) {
-        guard !appURL.path.contains("/AppTranslocation/") else {
-            return fail(L10n.string("macOS is running Freefall from a temporary copy. Move Freefall to Applications, open it from there, then check again."),
-                        releases: nil)
+        // Before the brain stops: a location that cannot change leaves everything running.
+        if let problem = UpdateInstall.locationProblem(runningApp: appURL) {
+            phase = .idle
+            installer.cleanDownloads(runningApp: appURL)
+            return fail(L10n.string(problem.message), releases: nil)
         }
         phase = .installing
         state.session?.close()

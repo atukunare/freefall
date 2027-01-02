@@ -115,25 +115,28 @@
 "%1$@ %2$@ · %3$@ · %4$d actions · %5$.1f s" = "%1$@ %2$@ · %3$@ · 동작 %4$d개 · %5$.1f초";
 ", %.1f s of it waiting for you" = ", 그중 %.1f초는 사용자를 기다림";
 "%.2f s" = "%.2f초";
+"%.1f seconds" = "%.1f초";
 
 /* Share and the first-run disclosure */
 "App to share" = "공유할 앱";
 "Pick an app" = "앱 선택";
 "App to share in Private mode" = "프라이빗 모드에서 공유할 앱";
-"I understand" = "확인했습니다";
-"Use Private mode instead" = "대신 프라이빗 모드 사용";
-"Share the whole screen" = "화면 전체 공유";
+"Share whole screen & keep going" = "화면 전체 공유하고 계속";
+"Share this app & keep going" = "이 앱 공유하고 계속";
+"Use Private mode (one app only)" = "프라이빗 모드 사용(앱 하나만)";
+"Share whole screen instead" = "대신 화면 전체 공유";
+"Private mode shares one app only — multi-app tasks need whole screen." = "프라이빗 모드는 앱 하나만 공유합니다. 여러 앱을 쓰는 작업에는 화면 전체가 필요합니다.";
 "Before Freefall starts" = "Freefall을 시작하기 전에";
 "Share" = "공유";
 "Whole screen" = "화면 전체";
 "Private mode: one app" = "프라이빗 모드: 앱 하나";
 "Only this app's windows are sent. The rest is blacked out." = "이 앱의 윈도우만 전송됩니다. 나머지는 가려집니다.";
-"Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running." = "Freefall은 실행되는 동안 이 Mac에서만 화면과 음성, 사용 중인 앱의 텍스트를 읽습니다.";
-"Freefall sends your screen and the text of the app you are using to %@, while it is running. Your voice stays on this Mac." = "Freefall은 실행되는 동안 화면과 사용 중인 앱의 텍스트를 %@(으)로 보냅니다. 음성은 이 Mac에 남습니다.";
-"Freefall sends your screen, your voice and the text of the app you are using to %@, while it is running." = "Freefall은 실행되는 동안 화면과 음성, 사용 중인 앱의 텍스트를 %@(으)로 보냅니다.";
+"Freefall sees your whole screen — not just one page or window — on this Mac only so it can work across apps. It also reads the text and controls of the app you ask Freefall to use, even when another window covers it, and your voice, on this Mac only, while it is running." = "Freefall은 여러 앱에서 작업할 수 있도록 한 페이지나 창이 아닌 화면 전체를 이 Mac에서만 봅니다. 또한 다른 창에 가려져 있어도 Freefall에게 요청한 앱의 텍스트와 컨트롤, 그리고 음성을 실행 중인 동안 이 Mac에서만 읽습니다.";
+"Freefall sees your whole screen — not just one page or window — and sends screenshots to %@ so it can work across apps. It also sends the text and controls of the app you ask Freefall to use, even when another window covers it, while it is running. Your voice stays on this Mac." = "Freefall은 여러 앱에서 작업할 수 있도록 한 페이지나 창이 아닌 화면 전체를 보고 스크린샷을 %1$@(으)로 보냅니다. 또한 다른 창에 가려져 있어도 Freefall에게 요청한 앱의 텍스트와 컨트롤을 실행 중인 동안 함께 보냅니다. 음성은 이 Mac에 남습니다.";
+"Freefall sees your whole screen — not just one page or window — and sends screenshots to %@ so it can work across apps. It also sends the text and controls of the app you ask Freefall to use, even when another window covers it, and your voice, while it is running." = "Freefall은 여러 앱에서 작업할 수 있도록 한 페이지나 창이 아닌 화면 전체를 보고 스크린샷을 %1$@(으)로 보냅니다. 또한 다른 창에 가려져 있어도 Freefall에게 요청한 앱의 텍스트와 컨트롤, 그리고 음성을 실행 중인 동안 함께 보냅니다.";
 "; your voice stays on this Mac" = "; 음성은 이 Mac에 남습니다";
 "New since you last agreed: %@." = "지난번 동의 이후 새로 추가됨: %@.";
-"Private mode sends only the windows of one app you pick." = "프라이빗 모드는 선택한 앱 하나의 윈도우만 보냅니다.";
+"Full screen is shared by default with a live menu-bar indicator. Private mode (opt-in) sends only the windows of one app you pick — multi-app tasks need full screen." = "메뉴 막대 표시와 함께 기본적으로 화면 전체가 공유됩니다. 프라이빗 모드(선택)는 선택한 앱 하나의 윈도우만 보내며, 여러 앱을 쓰는 작업에는 화면 전체가 필요합니다.";
 "Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac in ~/.freefall." = "기억 기능이 켜져 있습니다. 요청에는 최근 작업과 밝힌 선호를 짧게 요약한 내용도 함께 전달되며, 이 내용은 이 Mac의 ~/.freefall에만 보관됩니다.";
 "Memory is on: your recent tasks and stated preferences stay on this Mac in ~/.freefall." = "기억 기능이 켜져 있습니다. 최근 작업과 밝힌 선호는 이 Mac의 ~/.freefall에만 보관됩니다.";
 "Notes for one app stay on this Mac: the model you picked runs here." = "앱별 메모는 이 Mac에 남습니다. 선택한 모델이 여기서 실행되기 때문입니다.";
@@ -142,11 +145,12 @@
 "Stays on this Mac" = "이 Mac에 남음";
 "Shared with %@ when you ask" = "요청할 때 %@(와)과 공유";
 "%1$@ → %2$@" = "%1$@ → %2$@";
-"Your screen, voice and app text stay on this Mac" = "화면, 음성, 앱 텍스트가 이 Mac에 남습니다";
-"Sending your screen and app text to %@%@" = "화면과 앱 텍스트를 %1$@(으)로 보내는 중%2$@";
-"Shared with %1$@ when you ask: your screen and app text%2$@" = "요청할 때 %1$@(와)과 공유: 화면과 앱 텍스트%2$@";
-"Sending your screen, voice and app text to %@" = "화면, 음성, 앱 텍스트를 %@(으)로 보내는 중";
-"Shared with %@ when you ask: your screen, voice and app text" = "요청할 때 %@(와)과 공유: 화면, 음성, 앱 텍스트";
+"Your whole screen, voice and app text stay on this Mac" = "화면 전체, 음성, 앱 텍스트가 이 Mac에 남습니다";
+"Freefall is sharing your whole screen and app text with %@%@" = "Freefall이 화면 전체와 앱 텍스트를 %1$@(으)로 공유하는 중%2$@";
+"Shared with %1$@ when you ask: your whole screen and app text%2$@" = "요청할 때 %1$@(와)과 공유: 화면 전체와 앱 텍스트%2$@";
+"Freefall is sharing your whole screen, voice and app text with %@" = "Freefall이 화면 전체, 음성, 앱 텍스트를 %@(으)로 공유하는 중";
+"Shared with %@ when you ask: your whole screen, voice and app text" = "요청할 때 %@(와)과 공유: 화면 전체, 음성, 앱 텍스트";
+"Freefall is sharing your whole screen" = "Freefall이 화면 전체를 공유하고 있습니다";
 "Private mode: pick an app to share in Settings" = "프라이빗 모드: 설정에서 공유할 앱을 선택하십시오";
 "Private: only %@, and it stays on this Mac" = "프라이빗: %@만, 이 Mac에 남습니다";
 "Private: %1$@ only, shared with %2$@ when you ask%3$@" = "프라이빗: %1$@만, 요청할 때 %2$@(와)과 공유%3$@";
@@ -177,7 +181,7 @@
 "Ask before sending, deleting, paying or entering a password" = "보내기, 삭제, 결제, 비밀번호 입력 전에 묻기";
 "Off: Freefall asks only before quitting an app or closing a window or tab." = "끄면 Freefall은 앱을 종료하거나 창·탭을 닫기 전에만 묻습니다.";
 "Countdown" = "카운트다운";
-"How long a confirmation waits. If you don't choose Now, Freefall does not do it." = "확인을 기다리는 시간입니다. ‘지금’을 선택하지 않으면 Freefall은 실행하지 않습니다.";
+"How long a confirmation waits. If time runs out, Freefall cancels the action." = "확인을 기다리는 시간입니다. 시간이 지나면 Freefall이 동작을 취소합니다.";
 "Allow Drive mode" = "드라이브 모드 허용";
 "Drive uses your real mouse and keyboard. Press Esc twice to stop." = "드라이브 모드는 실제 마우스와 키보드를 사용합니다. Esc를 두 번 누르면 중지됩니다.";
 "Esc twice, always on" = "Esc 두 번, 항상 켜짐";
@@ -207,8 +211,8 @@
 /* Settings: Privacy */
 "What leaves your Mac" = "Mac을 벗어나는 정보";
 "What the model sees" = "모델이 보는 것";
-"Every window on the display you are using streams to the model while Freefall runs, plus your voice and the text of the app you are using." = "Freefall이 실행되는 동안 사용 중인 디스플레이의 모든 윈도우가 모델로 전송되며, 음성과 사용 중인 앱의 텍스트도 함께 전송됩니다.";
-"Only that app's windows are sent; everything else is blacked out, and Freefall reads and acts in that app only." = "그 앱의 윈도우만 전송되고 나머지는 가려지며, Freefall은 그 앱에서만 읽고 실행합니다.";
+"Freefall sees your whole screen — not just one page or window — so it can work across apps, plus the text and controls of the app you ask Freefall to use, even when another window covers it, and your voice." = "Freefall은 여러 앱에서 작업할 수 있도록 한 페이지나 창이 아닌 화면 전체를 보며, 다른 창에 가려져 있어도 Freefall에게 요청한 앱의 텍스트와 컨트롤, 그리고 음성도 함께 봅니다.";
+"Private mode (one app only): only that app's windows are sent; everything else is blacked out, and Freefall reads and acts in that app only. Multi-app tasks need whole screen." = "프라이빗 모드(앱 하나만): 그 앱의 윈도우만 전송되고 나머지는 가려지며, Freefall은 그 앱에서만 읽고 실행합니다. 여러 앱을 쓰는 작업에는 화면 전체가 필요합니다.";
 "Let the model see Freefall" = "모델이 Freefall을 볼 수 있게 하기";
 "Off: the buddy, pills and popover are hidden from screen capture." = "끄면 버디, 상태 표시, 팝오버가 화면 캡처에서 가려집니다.";
 "Screen Recording" = "화면 기록";
@@ -395,6 +399,7 @@
 "An API key, kept in the Keychain, or a model running on this Mac" = "키체인에 보관되는 API 키, 또는 이 Mac에서 실행되는 모델";
 "Closed" = "닫힘";
 "Provider" = "제공자";
+"Ollama's cloud: %1$@ runs on Ollama's servers, not on this Mac, so your screen goes there. Install Ollama and sign in to it, then run ollama pull %2$@ once in Terminal." = "Ollama 클라우드: %1$@은(는) 이 Mac이 아니라 Ollama의 서버에서 실행되므로 화면이 그곳으로 전송됩니다. Ollama를 설치하고 로그인한 뒤 터미널에서 ollama pull %2$@ 명령을 한 번 실행하십시오.";
 "Ollama on this Mac. No key, no cloud. Install Ollama, then run ollama pull %1$@ once in Terminal%2$@. Freefall never downloads it for you." = "이 Mac의 Ollama입니다. 키도 클라우드도 필요 없습니다. Ollama를 설치한 뒤 터미널에서 ollama pull %1$@을(를) 한 번 실행하세요%2$@. Freefall이 대신 내려받지는 않습니다.";
 " (a 3.3 GB download)" = " (3.3GB 내려받기)";
 "ChatGPT plan: %@" = "ChatGPT 플랜: %@";
@@ -447,11 +452,13 @@
 "Error" = "오류";
 "idle" = "대기 중";
 "Freefall is %@" = "Freefall: %@";
-"Freefall wants to %1$@ in %2$d seconds" = "Freefall이 %2$d초 뒤에 %1$@을(를) 하려 합니다";
+"Freefall wants to %1$@. Cancels in %2$d seconds" = "Freefall이 %2$d초 뒤에 %1$@을(를) 하려 합니다. 시간이 지나면 취소됩니다";
+"Cancels in %d s" = "%d초 후 취소";
 "Typed \"%@\"" = "입력 \"%@\"";
 "Clicked" = "클릭함";
 "Double-clicked" = "두 번 클릭함";
 "Pressed %@" = "%@ 누름";
+"Pressed menu item" = "메뉴 항목 누름";
 "Scrolled" = "스크롤함";
 "Dragged" = "끌었음";
 "Moved" = "이동함";
@@ -525,6 +532,8 @@
 "Freefall cannot use Antigravity yet. A Gemini API key works today." = "Freefall은 아직 Antigravity를 사용할 수 없습니다. 지금은 Gemini API 키를 사용할 수 있습니다.";
 "Use ChatGPT" = "ChatGPT 사용";
 "Add Anthropic key" = "Anthropic 키 추가";
+"Opening an app runs locally. Model tasks need a separate Anthropic API key, even with a Claude subscription." = "앱 열기는 이 Mac에서 실행됩니다. 모델 작업에는 Claude 구독이 있더라도 별도의 Anthropic API 키가 필요합니다.";
+"Get an Anthropic API key" = "Anthropic API 키 받기";
 "Add Gemini key" = "Gemini 키 추가";
 "Selected" = "선택됨";
 
@@ -537,12 +546,12 @@
 "Downloading Freefall %1$@… %2$d%%" = "Freefall %1$@ 내려받는 중… %2$d%%";
 "Restart to Install Freefall %@…" = "Freefall %1$@ 설치를 위해 재시동…";
 "Ready. Restart and install?" = "준비되었습니다. 재시동하고 설치할까요?";
-"macOS is running Freefall from a temporary copy. Move Freefall to Applications, open it from there, then check again." = "macOS가 임시 복사본에서 Freefall을 실행하고 있습니다. Freefall을 응용 프로그램 폴더로 옮긴 뒤 거기서 열고 다시 확인하십시오.";
 "Go back to Freefall %@?" = "Freefall %1$@(으)로 되돌릴까요?";
 "%1$@'s brain did not start twice in a row. Going back restores the version you had before the update." = "%1$@의 브레인이 연속 두 번 시작하지 못했습니다. 되돌리면 업데이트 전 버전으로 복원됩니다.";
 "Go back to %@" = "%1$@(으)로 되돌리기";
 "Keep %@" = "%1$@ 유지";
 "Freefall could not update" = "Freefall을 업데이트하지 못했습니다";
+"Freefall %1$@ is available, but this copy cannot update itself. %2$@" = "Freefall %1$@을(를) 사용할 수 있지만 이 사본은 스스로 업데이트할 수 없습니다. %2$@";
 "Freefall is up to date." = "Freefall은 최신 상태입니다.";
 "This build cannot verify updates." = "이 빌드는 업데이트를 검증할 수 없습니다.";
 "There is no build for this Mac." = "이 Mac용 빌드가 없습니다.";
@@ -573,7 +582,6 @@
 "The download stopped. Try again." = "내려받기가 중단되었습니다. 다시 시도하십시오.";
 
 /* Sentences the app builds from more than one piece */
-"Screen" = "화면";
 "Private: sending only %1$@ to %2$@%3$@" = "프라이빗: %1$@만 %2$@(으)로 보내는 중%3$@";
 "%d m" = "%d분";
 "%d h" = "%d시간";
@@ -624,7 +632,7 @@
 "Freefall's answer" = "Freefall의 답변";
 "Freefall note: %@" = "Freefall 메모: %@";
 "Freefall, %@" = "Freefall, %@";
-"Do it now" = "지금 실행";
+"Freefall, %1$@. %2$@" = "Freefall, %1$@. %2$@";
 
 /* Used in more than one place */
 "Now" = "지금";
